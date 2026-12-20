@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.lock
+*.log
+simulation/rl/models/
+simulation/rl/logs/
+simulation/rl/STOP
+simulation/v1/results.csv
+.vscode/

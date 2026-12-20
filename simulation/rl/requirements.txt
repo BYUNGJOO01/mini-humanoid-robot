@@ -1,0 +1,6 @@
+gymnasium==1.4.0
+mujoco==4.2.0
+numpy==2.5.5
+stable-baselines3==2.9.2
+tensorboard==2.22.0
+torch==2.16.0

@@ -1,0 +1,150 @@
+<mujoco model="Humanoid V1">
+  <compiler angle="radian" meshdir="meshes" inertiafromgeom="true" />
+  <option timestep="0.001" integrator="implicitfast" gravity="0 0 -9.81" />
+  <visual>
+    <global azimuth="145" elevation="-12" offwidth="900" offheight="800" />
+    <map znear="0.005" />
+  </visual>
+  <statistic center="0 0 .155" extent=".40" />
+  <asset>
+    <texture type="2d" name="tiles" builtin="checker" rgb1=".23 .31 .39" rgb2=".29 .37 .44" width="256" height="256" />
+    <material name="floor" texture="tiles" texrepeat="10 10" texuniform="true" />
+    <mesh name="Pelvis" file="Pelvis.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Foot_L" file="Foot_L.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="MG90S" file="MG90S.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Horn24" file="Horn24.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Ankle_L" file="Ankle_L.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PitchLink_L" file="PitchLink_L.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Hip_L" file="Hip_L.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Foot_R" file="Foot_R.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Ankle_R" file="Ankle_R.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PitchLink_R" file="PitchLink_R.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Hip_R" file="Hip_R.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Torso" file="Torso.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Head" file="Head.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="XIAO_Sense" file="XIAO_Sense.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="UpperArm" file="UpperArm.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Forearm" file="Forearm.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="UpperArm_R" file="UpperArm_R.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="Forearm_R" file="Forearm_R.stl" scale=".001 .001 .001" inertia="shell" />
+  </asset>
+  <worldbody>
+    <light pos=".5 -.3 1" dir="-.5 .3 -1" />
+    <geom name="floor" type="plane" size="1 1 .01" material="floor" friction=".85 .01 .001" />
+    <body name="base" pos="0 0 .1714">
+      <freejoint />
+      <body name="L_hip_roll" pos="0 0.032 0">
+        <joint name="L_hip_roll" type="hinge" axis="1 0 0" range="-0.2094395102 0.2094395102" damping=".018" armature=".00005" />
+        <body name="L_hip_pitch" pos="0 0 -0.036">
+          <joint name="L_hip_pitch" type="hinge" axis="0 1 0" range="-0.3839724354 0.3839724354" damping=".018" armature=".00005" />
+          <body name="L_knee" pos="0 0 -0.04">
+            <joint name="L_knee" type="hinge" axis="0 1 0" range="0 0.6108652382" damping=".018" armature=".00005" />
+            <body name="L_ankle_pitch" pos="0 0 -0.04">
+              <joint name="L_ankle_pitch" type="hinge" axis="0 1 0" range="-0.3141592654 0.3141592654" damping=".018" armature=".00005" />
+              <body name="L_ankle_roll" pos="0 0.0052 -0.036">
+                <joint name="L_ankle_roll" type="hinge" axis="1 0 0" range="-0.2094395102 0.2094395102" damping=".018" armature=".00005" />
+                <geom name="L_sole" type="box" size=".0275 .020 .0017" pos="0 -0.0052 -0.0177" mass="0" rgba="0 0 0 0" solref=".006 1" friction=".85 .01 .001" />
+                <geom type="mesh" name="Foot_L1" mesh="Foot_L" pos="0 -0.0052 -0.0194" quat="1 0 0 0" mass="0.012525233300553752" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+                <geom type="mesh" name="MG90S2" mesh="MG90S" pos="0 0 3.469446952e-18" quat="-0.7071067812 0 0 0.7071067812" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+              </body>
+              <geom type="mesh" name="Horn243" mesh="Horn24" pos="0 0.0052 -0.036" quat="-0.7071067812 0 0 0.7071067812" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+              <geom type="mesh" name="Ankle_L4" mesh="Ankle_L" pos="0 0 -0.036" quat="1 0 0 0" mass="0.00847015293512007" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+              <geom type="mesh" name="MG90S5" mesh="MG90S" pos="0 0 0" quat="1 0 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+            </body>
+            <geom type="mesh" name="Horn246" mesh="Horn24" pos="0 0 -0.04" quat="1 0 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+            <geom type="mesh" name="PitchLink_L7" mesh="PitchLink_L" pos="0 0 -0.04" quat="1 0 0 0" mass="0.00876852869795396" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+            <geom type="mesh" name="MG90S8" mesh="MG90S" pos="0 0 0" quat="1 0 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+          </body>
+          <geom type="mesh" name="Horn249" mesh="Horn24" pos="0 0 -0.04" quat="1 0 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+          <geom type="mesh" name="PitchLink_L10" mesh="PitchLink_L" pos="0 0 -0.04" quat="1 0 0 0" mass="0.00876852869795396" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+          <geom type="mesh" name="MG90S11" mesh="MG90S" pos="0 0 2.775557562e-17" quat="1 0 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+        </body>
+        <geom type="mesh" name="Horn2412" mesh="Horn24" pos="0 0 -0.036" quat="1 0 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="Hip_L13" mesh="Hip_L" pos="0 0 -0.036" quat="1 0 0 0" mass="0.008411418231491698" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="MG90S14" mesh="MG90S" pos="0 0 0" quat="0 0.7071067812 0.7071067812 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+      </body>
+      <body name="L_shoulder" pos="0 0.078 0.0776">
+        <joint name="L_shoulder" type="hinge" axis="0 -1 0" range="-0.5235987756 1.047197551" damping=".018" armature=".00005" />
+        <body name="L_elbow" pos="0 0 -0.042">
+          <joint name="L_elbow" type="hinge" axis="0 -1 0" range="0 1.570796327" damping=".018" armature=".00005" />
+          <geom type="mesh" name="Forearm39" mesh="Forearm" pos="0 0 2.775557562e-17" quat="1 0 0 0" mass="0.00618538215689245" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+          <geom type="mesh" name="Horn2441" mesh="Horn24" pos="0 0 2.775557562e-17" quat="1 0 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+        </body>
+        <geom type="mesh" name="UpperArm36" mesh="UpperArm" pos="0 0 0" quat="1 0 0 0" mass="0.008781437699596247" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="Horn2438" mesh="Horn24" pos="0 0 0" quat="1 0 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="MG90S40" mesh="MG90S" pos="0 0 -0.042" quat="1 0 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+      </body>
+      <body name="R_hip_roll" pos="0 -0.032 0">
+        <joint name="R_hip_roll" type="hinge" axis="1 0 0" range="-0.2094395102 0.2094395102" damping=".018" armature=".00005" />
+        <body name="R_hip_pitch" pos="0 0 -0.036">
+          <joint name="R_hip_pitch" type="hinge" axis="0 1 0" range="-0.3839724354 0.3839724354" damping=".018" armature=".00005" />
+          <body name="R_knee" pos="0 0 -0.04">
+            <joint name="R_knee" type="hinge" axis="0 1 0" range="0 0.6108652382" damping=".018" armature=".00005" />
+            <body name="R_ankle_pitch" pos="0 0 -0.04">
+              <joint name="R_ankle_pitch" type="hinge" axis="0 1 0" range="-0.3141592654 0.3141592654" damping=".018" armature=".00005" />
+              <body name="R_ankle_roll" pos="0 -0.0052 -0.036">
+                <joint name="R_ankle_roll" type="hinge" axis="1 0 0" range="-0.2094395102 0.2094395102" damping=".018" armature=".00005" />
+                <geom name="R_sole" type="box" size=".0275 .020 .0017" pos="0 0.0052 -0.0177" mass="0" rgba="0 0 0 0" solref=".006 1" friction=".85 .01 .001" />
+                <geom type="mesh" name="Foot_R16" mesh="Foot_R" pos="0 0.0052 -0.0194" quat="1 0 0 0" mass="0.01252521394631969" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+                <geom type="mesh" name="MG90S17" mesh="MG90S" pos="0 0 3.469446952e-18" quat="0 0.7071067812 0.7071067812 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+              </body>
+              <geom type="mesh" name="Horn2418" mesh="Horn24" pos="0 -0.0052 -0.036" quat="0 0.7071067812 0.7071067812 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+              <geom type="mesh" name="Ankle_R19" mesh="Ankle_R" pos="0 0 -0.036" quat="1 0 0 0" mass="0.008470131249634713" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+              <geom type="mesh" name="MG90S20" mesh="MG90S" pos="0 0 0" quat="0 1 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+            </body>
+            <geom type="mesh" name="Horn2421" mesh="Horn24" pos="0 0 -0.04" quat="0 1 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+            <geom type="mesh" name="PitchLink_R22" mesh="PitchLink_R" pos="0 0 -0.04" quat="1 0 0 0" mass="0.008768520050230202" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+            <geom type="mesh" name="MG90S23" mesh="MG90S" pos="0 0 0" quat="0 1 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+          </body>
+          <geom type="mesh" name="Horn2424" mesh="Horn24" pos="0 0 -0.04" quat="0 1 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+          <geom type="mesh" name="PitchLink_R25" mesh="PitchLink_R" pos="0 0 -0.04" quat="1 0 0 0" mass="0.008768520050230202" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+          <geom type="mesh" name="MG90S26" mesh="MG90S" pos="0 0 2.775557562e-17" quat="0 1 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+        </body>
+        <geom type="mesh" name="Horn2427" mesh="Horn24" pos="0 0 -0.036" quat="0 1 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="Hip_R28" mesh="Hip_R" pos="0 0 -0.036" quat="1 0 0 0" mass="0.00841139126932909" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="MG90S29" mesh="MG90S" pos="0 0 0" quat="-0.7071067812 0 0 0.7071067812" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+      </body>
+      <body name="R_shoulder" pos="0 -0.078 0.0776">
+        <joint name="R_shoulder" type="hinge" axis="0 -1 0" range="-0.5235987756 1.047197551" damping=".018" armature=".00005" />
+        <body name="R_elbow" pos="0 0 -0.042">
+          <joint name="R_elbow" type="hinge" axis="0 -1 0" range="0 1.570796327" damping=".018" armature=".00005" />
+          <geom type="mesh" name="Forearm_R45" mesh="Forearm_R" pos="0 0 2.775557562e-17" quat="1 0 0 0" mass="0.006185383683350284" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+          <geom type="mesh" name="Horn2447" mesh="Horn24" pos="0 0 2.775557562e-17" quat="0 1 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+        </body>
+        <geom type="mesh" name="UpperArm_R42" mesh="UpperArm_R" pos="0 0 0" quat="1 0 0 0" mass="0.008781440802310098" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="Horn2444" mesh="Horn24" pos="0 0 0" quat="0 1 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="MG90S46" mesh="MG90S" pos="0 0 -0.042" quat="0 1 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+      </body>
+      <body name="neck" pos="-0.005 0 0.0926">
+        <joint name="neck" type="hinge" axis="0 0 1" range="-0.7853981634 0.7853981634" damping=".018" armature=".00005" />
+        <geom type="mesh" name="Head32" mesh="Head" pos="0.005 0 -0.264" quat="1 0 0 0" mass="0.006087177295924333" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="XIAO_Sense33" mesh="XIAO_Sense" pos="0.005 0 -0.264" quat="1 0 0 0" mass="0.006" rgba=".1 .21 .17 1" contype="0" conaffinity="0" />
+        <geom type="mesh" name="Horn2435" mesh="Horn24" pos="0 0 0" quat="0.7071067812 0.7071067812 0 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+      </body>
+      <geom type="mesh" name="Pelvis0" mesh="Pelvis" pos="0 0 0" quat="1 0 0 0" mass="0.0115862125406994" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+      <geom type="mesh" name="Horn2415" mesh="Horn24" pos="0 0.032 0" quat="0 0.7071067812 0.7071067812 0" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+      <geom type="mesh" name="Horn2430" mesh="Horn24" pos="0 -0.032 0" quat="-0.7071067812 0 0 0.7071067812" mass="0.0005" rgba="1 .53 .14 1" contype="0" conaffinity="0" />
+      <geom type="mesh" name="Torso31" mesh="Torso" pos="0 0 -0.1714" quat="1 0 0 0" mass="0.03629297275957546" rgba=".06 .62 .67 1" contype="0" conaffinity="0" />
+      <geom type="mesh" name="MG90S34" mesh="MG90S" pos="-0.005 0 0.0926" quat="0.7071067812 0.7071067812 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+      <geom type="mesh" name="MG90S37" mesh="MG90S" pos="0 0.078 0.0776" quat="1 0 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+      <geom type="mesh" name="MG90S43" mesh="MG90S" pos="0 -0.078 0.0776" quat="0 1 0 0" mass="0.0134" rgba=".14 .20 .29 1" contype="0" conaffinity="0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="L_hip_roll" joint="L_hip_roll" ctrlrange="-0.2094395102 0.2094395102" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="L_hip_pitch" joint="L_hip_pitch" ctrlrange="-0.3839724354 0.3839724354" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="L_knee" joint="L_knee" ctrlrange="0 0.6108652382" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="L_ankle_pitch" joint="L_ankle_pitch" ctrlrange="-0.3141592654 0.3141592654" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="L_ankle_roll" joint="L_ankle_roll" ctrlrange="-0.2094395102 0.2094395102" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="L_shoulder" joint="L_shoulder" ctrlrange="-0.5235987756 1.047197551" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="L_elbow" joint="L_elbow" ctrlrange="0 1.570796327" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="R_hip_roll" joint="R_hip_roll" ctrlrange="-0.2094395102 0.2094395102" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="R_hip_pitch" joint="R_hip_pitch" ctrlrange="-0.3839724354 0.3839724354" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="R_knee" joint="R_knee" ctrlrange="0 0.6108652382" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="R_ankle_pitch" joint="R_ankle_pitch" ctrlrange="-0.3141592654 0.3141592654" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="R_ankle_roll" joint="R_ankle_roll" ctrlrange="-0.2094395102 0.2094395102" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="R_shoulder" joint="R_shoulder" ctrlrange="-0.5235987756 1.047197551" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="R_elbow" joint="R_elbow" ctrlrange="0 1.570796327" forcerange="-.15 .15" kp="9" kv=".055" />
+    <position name="neck" joint="neck" ctrlrange="-0.7853981634 0.7853981634" forcerange="-.15 .15" kp="9" kv=".055" />
+  </actuator>
+</mujoco>
